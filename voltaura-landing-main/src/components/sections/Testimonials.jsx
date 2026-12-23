@@ -13,7 +13,7 @@ const REVIEWS = [
     },
     {
         type: 'image',
-        src: '/images/heatmap.webp',
+        src: `${import.meta.env.BASE_URL}images/heatmap.webp`,
         label: 'Solar installation commercial rooftop',
         sublabel: 'Irradiance analysis for efficiency',
         height: 'h-80',
@@ -33,7 +33,7 @@ const REVIEWS = [
     },
     {
         type: 'image',
-        src: '/images/indus-solar.webp',
+        src: `${import.meta.env.BASE_URL}images/indus-solar.webp`,
         label: 'Amar Logic Labs',
         sublabel: 'Industrial solar installation',
         height: 'h-64',

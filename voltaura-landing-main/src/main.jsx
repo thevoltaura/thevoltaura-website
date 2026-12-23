@@ -6,7 +6,7 @@ import './index.css'
 
 function Root() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
             <App />
         </BrowserRouter>
     )

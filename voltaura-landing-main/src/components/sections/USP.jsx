@@ -72,7 +72,7 @@ export function USP() {
                 try {
                     const img = new Image()
                     const num = i.toString().padStart(3, '0')
-                    img.src = `/solar-frames/ezgif-frame-${num}.webp`
+                    img.src = `${import.meta.env.BASE_URL}solar-frames/ezgif-frame-${num}.webp`
                     await img.decode()
                     const bitmap = await createImageBitmap(img)
                     bitmaps[i - 1] = bitmap
