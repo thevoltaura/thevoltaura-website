@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #f49d25; border-radius: 9999px; }
+
+/* ─── Smooth scroll ─── */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+/* ─── Mesh gradient ─── */
+.mesh-gradient {
+  background-color: #f49d25;
+  background-image:
+    radial-gradient(at 0% 0%,   hsla(35,90%,60%,1) 0, transparent 50%),
+    radial-gradient(at 50% 0%,  hsla(45,95%,50%,1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(20,80%,55%,1) 0, transparent 50%);
+}
+
+/* ─── Curved clip ─── */
+.curved-path {
+  clip-path: ellipse(150% 100% at 50% 0%);
+}
+
+/* ─── Shimmer on hero image ─── */
+.shimmer-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(244,157,37,0)   0%,
+    rgba(244,157,37,0.12) 50%,
+    rgba(244,157,37,0)   100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* ─── Section fade-in on scroll ─── */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Material Symbols fill utility ─── */
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* ─── Energy Flow Animations ─── */
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dashFlowReverse {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 24; }
+}
+
+.energy-path {
+  stroke-dasharray: 4 12;
+  stroke-linecap: round;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+.energy-path-reverse {
+  stroke-dasharray: 4 12;
+  stroke-linecap: round;
+  animation: dashFlowReverse 1.2s linear infinite;
+}
+
+.energy-path-bi {
+  stroke-dasharray: 4 12;
+  stroke-linecap: round;
+  animation: dashFlow 1.5s linear infinite alternate;
+}
+
+@media (max-width: 640px) {
+  .curved-path {
+    clip-path: none;
+  }
+}
